@@ -1,0 +1,1 @@
+We implemented transposition during reproduction phase. In asexual it's equivalent of simple transposition after selection, but during sexual reproduction, transposition happens in diploid gamete phase, thus jumps of TEs between backgrounds is possible. Excision is process during somatic phase in haploid individuals.
