@@ -1,0 +1,4 @@
+- Effective Population size: 100,000
+- Generations: 1000
+- sex every 90 generations in sexual strains
+- sequencing??? Can not find the email again.
