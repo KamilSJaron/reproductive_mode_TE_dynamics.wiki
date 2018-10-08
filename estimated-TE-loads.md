@@ -7,15 +7,17 @@ Reads downloaded from the SRA (BioProject identifier PRJNA308843)
 RAW READS
 
 - rename sra according to samples:
-
+```
 for file in *.sra; do read line;  mv -v "${file}" "${line}";  done < ../Names.txt 
-
+```
+```
 find . -type f -exec mv '{}' '{}'.sra \;
-
+```
 
 - convert sra to fastq:
-
+```
 for f in *.sra; do ~/Software/sratoolkit.2.5.7-ubuntu64/bin/fastq-dump.2.5.7 --gzip --split-3 $f; done
+```
 
 Raw reads were quality filtered by first removing adapter sequences (script provided by Dan Rice), followed by removing the first 10 bases and quality trimming using trimmomatic.
 The reads from mated pairs of sexual strains were then merged into one file for each strain and generation combination, which were subsequently named to 2A-5A, 2D-5D, 2C-5C, 2F-5F followed by the generation tag (e.g. 2A-5A-810).
@@ -32,7 +34,9 @@ Because the insertion detection pipeline required non-overlapping paired-reads w
 
 A S. cerevisiae specific, curated and updated TE library that contained all consensus sequences of all TE families found in this species, was gathered from (20). With this library, TE content and positions were identified in the W303 genome using RepeatMasker (27) with parameters set to -nolow -gccalc -s -cutoff 200 -no_is -nolow -norna -gff -u -engine rmblast. For overall TE abundance estimates, the fraction of reads mapped to TEs out of total mappable reads was calculated. For that, the TE library was appended to the masked W303 genome and all reads for all strains and generations were mapped using BWA-MEM with standard parameters (28). For all samples, mean per-base coverage was checked with bedtools genomecov (29), upon which 3D-90 was excluded from all further analyses, as coverage was lower than one-fold for this sample. Following stat-reads from the PopoolationTE2 program (30) was utilized to extract the number of total mapped reads and reads mapped to TEs.
 
+```
  ~/Software/RepeatMasker406/RepeatMasker -nolow -lib sac_cer_TE_seqs_bergman.fasta -gccalc -s -cutoff 200 -no_is -nolow -norna -gff -u -engine rmblast -pa 8 w303_ref.fasta
+```
 
 - to get fraction of reads mapped from bam files:
 
