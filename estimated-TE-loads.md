@@ -24,5 +24,5 @@ The reads from mated pairs of sexual strains were then merged into one file for 
 - adapter filtering script in empirics folder: trim_adaptor_seqs.py
 - merge script in empirics folder: merge_sexpair_reads.sh
 
-The reads from mated pairs of sexual strains were then merged into one file for each strain and generation combination, which were subsequently named to 2A-5A, 2D-5D, 2C-5C, 2F-5F followed by the generation tag (e.g. 2A-5A-810).
+
 
