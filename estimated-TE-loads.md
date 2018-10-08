@@ -41,6 +41,9 @@ STAT-READS from PopoolationTE:
 for f in *.bam; do java -jar ../../software/popte2-v1.10.04.jar stat-reads --bam $f --hier ../te-hierarchy.txt --output $f.read_stat.txt; done
 ```
 
+Process output: read_stat_processing.sh
+
+
 ```
 for f in *txt.2; do awk 'BEGIN{OFS="\t"}{print $0, FILENAME}' $f; done | grep 'reads_mapped_to_te_with_mq' | cut -f 3,4 | sed 's/.sort.bam.read_stat.txt.2//g' | sed 's/\(.*\)-/\1 /' > read_stats.txt
 ```
