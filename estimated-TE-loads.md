@@ -20,14 +20,15 @@ for f in *.sra; do ~/Software/sratoolkit.2.5.7-ubuntu64/bin/fastq-dump.2.5.7 --g
 Raw reads were quality filtered by first removing adapter sequences (script provided by Dan Rice), followed by removing the first 10 bases and quality trimming using trimmomatic.
 The reads from mated pairs of sexual strains were then merged into one file for each strain and generation combination, which were subsequently named to 2A-5A, 2D-5D, 2C-5C, 2F-5F followed by the generation tag (e.g. 2A-5A-810).
 
-- trimmomatic script in empirics folder: jobscript_trimmomatic.sh
-- adapter filtering script in empirics folder: trim_adaptor_seqs.py
-- merge script in empirics folder: merge_sexpair_reads.sh
+- read trimming: jobscript_trimmomatic.sh
+- adapter filtering: trim_adaptor_seqs.py
+- merge sex strains reads: merge_sexpair_reads.sh
 
 
-Because the insertion detection pipeline required non-overlapping paired-reads with insert, and a large fraction of paired reads in this study were overlapping, ‘artificial’ non-overlapping paired-reads were constructed. First, all overlapping reads were merged using PEAR v0.9.6 with standard parameters (32). Typically, the paired reads were overlapping about 16 bp. These merged reads were split in half and 20 bp deleted from each read at the overlapping ends using fastx_trimmer (33), which resulted in read lengths of about 72 bp. These ‘artificial’ non-overlapping read pairs where afterwards merged with the original read set that was non-overlapping. 
+Because the insertion detection pipeline required non-overlapping paired-reads with insert, and a large fraction of paired reads in this study were overlapping, ‘artificial’ non-overlapping paired-reads were constructed. First, all overlapping reads were merged using PEAR v0.9.6 with standard parameters. Typically, the paired reads were overlapping about 16 bp. These merged reads were split in half and 20 bp deleted from each read at the overlapping ends using fastx_trimmer, which resulted in read lengths of about 72 bp. These ‘artificial’ non-overlapping read pairs where afterwards merged with the original read set that was non-overlapping. 
 
-
+- merge overlapping reads: merge_reads.sh
+- split again and delete 20 bp and merge with non-overlapping: splitreads.sh
 
 A S. cerevisiae specific, curated and updated TE library that contained all consensus sequences of all TE families found in this species, was gathered from (20). With this library, TE content and positions were identified in the W303 genome using RepeatMasker (27) with parameters set to -nolow -gccalc -s -cutoff 200 -no_is -nolow -norna -gff -u -engine rmblast. For overall TE abundance estimates, the fraction of reads mapped to TEs out of total mappable reads was calculated. For that, the TE library was appended to the masked W303 genome and all reads for all strains and generations were mapped using BWA-MEM with standard parameters (28). For all samples, mean per-base coverage was checked with bedtools genomecov (29), upon which 3D-90 was excluded from all further analyses, as coverage was lower than one-fold for this sample. Following stat-reads from the PopoolationTE2 program (30) was utilized to extract the number of total mapped reads and reads mapped to TEs.
 
