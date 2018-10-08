@@ -39,6 +39,13 @@ A S. cerevisiae specific, curated and updated TE library that contained all cons
 
 For overall TE abundance estimates, the fraction of reads mapped to TEs out of total mappable reads was calculated. For that, the TE library was appended to the masked W303 genome and all reads for all strains and generations were mapped using BWA-MEM with standard parameters (28). For all samples, mean per-base coverage was checked with bedtools genomecov (29), upon which 3D-90 was excluded from all further analyses, as coverage was lower than one-fold for this sample. Following stat-reads from the PopoolationTE2 program (30) was utilized to extract the number of total mapped reads and reads mapped to TEs.
 
+- mapping with bwa:
+
+- get coverage for each sample:
+```
+for f in *sort.bam; do bedtools genomecov -d -ibam $f -g ../TEmergedref_repbase.fasta > $f.cov; done
+```
+
 - to get fraction of reads mapped from bam files:
 
 STAT-READS from PopoolationTE:
