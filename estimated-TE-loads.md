@@ -26,3 +26,5 @@ The reads from mated pairs of sexual strains were then merged into one file for 
 
 
 
+
+
