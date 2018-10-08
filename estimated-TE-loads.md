@@ -41,9 +41,10 @@ For overall TE abundance estimates, the fraction of reads mapped to TEs out of t
 
 - mapping with bwa:
 
-- get coverage for each sample:
+- get coverage for each sample from McClintock generated bwa mapping:
 ```
-for f in *sorted.bam; do bedtools genomecov -d -ibam $f -g ../w303_ref.fasta > $f.cov; done
+find ./w303_ref/ -name '*.sorted.bam' -exec sh -c 'bedtools genomecov -d -ibam $0 -g w303_ref/reference/w303_ref.fasta > $0.cov' {} \; find ./w303_ref/ -name '*.cov' -exec cp {} ./coverage/ \;
+
 ```
 
 - to get fraction of reads mapped from bam files:
