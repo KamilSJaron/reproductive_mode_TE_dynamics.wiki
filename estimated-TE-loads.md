@@ -2,7 +2,7 @@ In the empirical data, the asexuals reduce TEs by ca 17.5 (for all) - 23.5% (ca 
 
 TODO: details, juicy details. Methods, link it to scripts too.
 
-Reads downloaded from the SRA (BioProject identifier [SRA](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA308843/))
+Reads downloaded from the SRA (BioProject identifier [PRJNA308843](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA308843/))
 
 
 - rename sra according to samples:
