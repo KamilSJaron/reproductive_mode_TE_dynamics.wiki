@@ -6,7 +6,7 @@ Reads downloaded from the SRA (BioProject identifier PRJNA308843)
 
 RAW READS
 
--rename sra according to samples:
+- rename sra according to samples:
 
 for file in *.sra; do read line;  mv -v "${file}" "${line}";  done < ../Names.txt 
 
