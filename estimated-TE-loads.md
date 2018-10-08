@@ -5,11 +5,16 @@ TODO: details, juicy details. Methods, link it to scripts too.
 Reads downloaded from the SRA (BioProject identifier PRJNA308843)
 
 RAW READS
+
 -rename sra according to samples:
+
 for file in *.sra; do read line;  mv -v "${file}" "${line}";  done < ../Names.txt 
+
 find . -type f -exec mv '{}' '{}'.sra \;
 
+
 - convert sra to fastq:
+
 for f in *.sra; do ~/Software/sratoolkit.2.5.7-ubuntu64/bin/fastq-dump.2.5.7 --gzip --split-3 $f; done
 
 
