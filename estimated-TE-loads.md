@@ -34,10 +34,14 @@ A S. cerevisiae specific, curated and updated TE library that contained all cons
 
  ~/Software/RepeatMasker406/RepeatMasker -nolow -lib sac_cer_TE_seqs_bergman.fasta -gccalc -s -cutoff 200 -no_is -nolow -norna -gff -u -engine rmblast -pa 8 w303_ref.fasta
 
+- to get fraction of reads mapped from bam files:
 
-- to get fraction of reads mapped:
+STAT-READS from PopoolationTE:
+```
+for f in *.bam; do java -jar ../../software/popte2-v1.10.04.jar stat-reads --bam $f --hier ../te-hierarchy.txt --output $f.read_stat.txt; done
+```
 
-
- for f in *txt.2; do awk 'BEGIN{OFS="\t"}{print $0, FILENAME}' $f; done | grep 'reads_mapped_to_te_with_mq' | cut -f 3,4 | sed 's/.sort.bam.read_stat.txt.2//g' | sed 's/\(.*\)-/\1 /' > read_stats.txt
-
+```
+for f in *txt.2; do awk 'BEGIN{OFS="\t"}{print $0, FILENAME}' $f; done | grep 'reads_mapped_to_te_with_mq' | cut -f 3,4 | sed 's/.sort.bam.read_stat.txt.2//g' | sed 's/\(.*\)-/\1 /' > read_stats.txt
+```
 
