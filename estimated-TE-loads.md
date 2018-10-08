@@ -43,7 +43,7 @@ For overall TE abundance estimates, the fraction of reads mapped to TEs out of t
 
 - get coverage for each sample:
 ```
-for f in *sort.bam; do bedtools genomecov -d -ibam $f -g ../TEmergedref_repbase.fasta > $f.cov; done
+for f in *sorted.bam; do bedtools genomecov -d -ibam $f -g ../w303_ref.fasta > $f.cov; done
 ```
 
 - to get fraction of reads mapped from bam files:
