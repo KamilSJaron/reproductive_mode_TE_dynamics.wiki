@@ -1,3 +1,6 @@
+NOTE: I am not sure if we need to explain everything again here, as it should be contained in the paper anyway. we can shorten it and just focus on the methods. Paper will be open access anyway.
+
+
 [McDonald et al.](www.nature.com/doifinder/10.1038/nature17143) have produced one of the most exciting experimental datasets for questions about evolution of sex. Sexual and asexual yeast lines were kept under constant population sizes and sequenced every 90 generation in total ~1000 generation experiment. They have evaluated the effect of sex on directional evolution, clearly demonstrating its advantages.
 
 However, there is way more to be done in such system. [Our previous work](https://doi.org/10.1093/molbev/msv261) has suggested that asexuality is not causing higher TE loads, which is not conflicting much with theory, that predicts actual decrease in TE load in the absence of sex for sufficiently large populations by [Dolgin and Charlesworth](https://dx.doi.org/10.1534%2Fgenetics.106.060434). And finally, one more advantage is that [[transposons in yeast]] are well studied.
