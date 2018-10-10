@@ -17,7 +17,7 @@ for file in *.sra; do read line;  mv -v "${file}" "${line}";  done < ../Names.tx
 for f in *.sra; do ~/Software/sratoolkit.2.5.7-ubuntu64/bin/fastq-dump.2.5.7 --gzip --split-3 $f; done
 ```
 
-### Raw read quality filtering:
+### Raw read quality filtering and processing:
 
 - removing adapter sequences (script by Dan Rice):
 ```
