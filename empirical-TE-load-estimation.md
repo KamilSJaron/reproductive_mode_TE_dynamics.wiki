@@ -49,9 +49,6 @@ splitreads.sh
  ~/Software/RepeatMasker406/RepeatMasker -nolow -lib sac_cer_TE_seqs_bergman.fasta -gccalc -s -cutoff 200 -no_is -nolow -norna -gff -u -engine rmblast -pa 8 w303_ref.fasta
 ```
 
-For overall TE abundance estimates, the fraction of reads mapped to TEs out of total mappable reads was calculated. For that, the TE library was appended to the masked W303 genome and all reads for all strains and generations were mapped using BWA-MEM with standard parameters (28). For all samples, mean per-base coverage was checked with bedtools genomecov (29), upon which 3D-90 was excluded from all further analyses, as coverage was lower than one-fold for this sample. Following stat-reads from the PopoolationTE2 program (30) was utilized to extract the number of total mapped reads and reads mapped to TEs.
-
-
 - mapping reads to the masked W303 genome with appended TE library with bwa-mem and get coverage for each element (following PopoolationTE2 guidelines):
 ```
 map_reads_get_coverage.sh
