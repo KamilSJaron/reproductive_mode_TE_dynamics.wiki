@@ -19,7 +19,8 @@ Raw reads were quality filtered by first removing adapter sequences (script prov
 The reads from mated pairs of sexual strains were then merged into one file for each strain and generation combination, which were subsequently named to 2A-5A, 2D-5D, 2C-5C, 2F-5F followed by the generation tag (e.g. 2A-5A-810).
 
 - read trimming:
-```jobscript_trimmomatic.sh
+```
+jobscript_trimmomatic.sh
 ```
 - adapter filtering:
 ```
