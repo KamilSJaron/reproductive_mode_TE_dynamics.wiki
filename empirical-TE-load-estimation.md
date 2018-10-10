@@ -68,6 +68,21 @@ modules_mcclintock.sh
 ```
 run_McClintock_pipe.sh
 ```
+- collect the "nonredundant" results from the McClintock output folder:
+```
+find ./w303_ref/ -name '*_nonredundant.bed' -exec cp {} ./collected_results/ \;
+```
+```
+for f in *.bed; do awk 'BEGIN{OFS="\t"}{print $0, FILENAME}' $f | sed '1d'; done | sed 's/_nonredundant.bed//g' | sed 's/_combined20f.fastq_/\t/g' | sed 's/\(.*\)-/\1 /' | awk '{print$0"\t"$4}' | sed 's/\(.*\)_/\1\t/' | cut -f 1-10 | sed 's/\(.*\)_/\1\t/' | awk '{print$0"\t"$5}' | cut -f 1-3,6-13 | sed 's/_sr/\tsr/g' | sed 's/_rp/\trp/g' | sed 's/_nonab/\tnonab/g' | sed 's/\(.*\)_/\1\t/' | cut -f 1-3,5-6,8-11 > collected_nonredundant_results.tbl
+```
+- remove TEMP "nonab" inserts
+```
+cat collected_nonredundant_results.tbl2 | grep -v 'nonab' > collected_nonredundant_results_no_nonab.tbl2
+```
+- collect all evidence for insertions of all different programs and merge overlapping evidence within 200 bp boundaries (script provided by Dan Jeffries)
+```
+TE_insertion_merger.py
+```
 
 
 - get coverage for each sample from McClintock generated bwa mapping:
