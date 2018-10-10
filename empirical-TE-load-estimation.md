@@ -39,8 +39,9 @@ merge_reads.sh
 splitreads.sh
 ```
 
-A S. cerevisiae specific, curated and updated TE library that contained all consensus sequences of all TE families found in this species, was gathered from (20). With this library, TE content and positions were identified in the W303 genome using RepeatMasker. 
+### TE abundance estimates
 
+- Idenetification of TE content and positions were in the ancestral 'starting' strain W303 genome using RepeatMasker: 
 ```
  ~/Software/RepeatMasker406/RepeatMasker -nolow -lib sac_cer_TE_seqs_bergman.fasta -gccalc -s -cutoff 200 -no_is -nolow -norna -gff -u -engine rmblast -pa 8 w303_ref.fasta
 ```
