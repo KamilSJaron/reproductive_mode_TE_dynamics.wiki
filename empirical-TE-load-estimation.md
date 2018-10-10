@@ -44,17 +44,25 @@ splitreads.sh
 
 ### TE abundance estimates
 
-- idenetification of TE content and positions in the ancestral 'starting' strain W303 genome using RepeatMasker and a curated yeast TE library: 
+- identification of TE content and positions in the ancestral 'starting' strain W303 genome using RepeatMasker and a curated yeast TE library: 
 ```
  ~/Software/RepeatMasker406/RepeatMasker -nolow -lib sac_cer_TE_seqs_bergman.fasta -gccalc -s -cutoff 200 -no_is -nolow -norna -gff -u -engine rmblast -pa 8 w303_ref.fasta
 ```
 
 For overall TE abundance estimates, the fraction of reads mapped to TEs out of total mappable reads was calculated. For that, the TE library was appended to the masked W303 genome and all reads for all strains and generations were mapped using BWA-MEM with standard parameters (28). For all samples, mean per-base coverage was checked with bedtools genomecov (29), upon which 3D-90 was excluded from all further analyses, as coverage was lower than one-fold for this sample. Following stat-reads from the PopoolationTE2 program (30) was utilized to extract the number of total mapped reads and reads mapped to TEs.
 
-- mapping reads to the masked W303 genome with appended TE library with bwa-mem:
+
+- mapping reads to the masked W303 genome with appended TE library with bwa-mem and get coverage for each element (following PopoolationTE2 guidelines):
 ```
-TO ADD THIS
+map_reads_get_coverage.sh
 ```
+- to calculate fraction of reads mapping
+```
+read_stat_processing.sh
+```
+
+
+
 
 - get coverage for each sample from McClintock generated bwa mapping:
 ```
@@ -62,17 +70,5 @@ find ./w303_ref/ -name '*.sorted.bam' -exec sh -c 'bedtools genomecov -d -ibam $
 
 ```
 
-- to get fraction of reads mapped from bam files:
 
-STAT-READS from PopoolationTE:
-```
-for f in *.bam; do java -jar ../../software/popte2-v1.10.04.jar stat-reads --bam $f --hier ../te-hierarchy.txt --output $f.read_stat.txt; done
-```
-
-Process output: read_stat_processing.sh
-
-
-```
-for f in *txt.2; do awk 'BEGIN{OFS="\t"}{print $0, FILENAME}' $f; done | grep 'reads_mapped_to_te_with_mq' | cut -f 3,4 | sed 's/.sort.bam.read_stat.txt.2//g' | sed 's/\(.*\)-/\1 /' > read_stats.txt
-```
 
