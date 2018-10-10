@@ -83,6 +83,14 @@ cat collected_nonredundant_results.tbl2 | grep -v 'nonab' > collected_nonredunda
 ```
 TE_insertion_merger.py
 ```
+- add insertion position to the files
+```
+cat collected_nonredundant_results_no_nonab_merged.tbl2 | sed 's/(//g' | sed 's/)//g' | cut -f 12 | sed 's/-/\t/g' | cut -d ',' -f 1 > startend
+```
+```
+paste collected_nonredundant_results_no_nonab_merged.tbl2 startend > collected_nonredundant_results_no_nonab_merged.tbl3
+```
+
 
 
 - get coverage for each sample from McClintock generated bwa mapping:
