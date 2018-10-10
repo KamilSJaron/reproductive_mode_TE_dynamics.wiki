@@ -61,6 +61,15 @@ read_stat_processing.sh
 
 ### TE insertion estimates
 
+- run the McClintock pipeline to get TE insertion estimates (run on Vital-it cluster)
+```
+modules_mcclintock.sh
+```
+```
+run_McClintock_pipe.sh
+```
+
+
 - get coverage for each sample from McClintock generated bwa mapping:
 ```
 find ./w303_ref/ -name '*.sorted.bam' -exec sh -c 'bedtools genomecov -d -ibam $0 -g w303_ref/reference/w303_ref.fasta > $0.cov' {} \; find ./w303_ref/ -name '*.cov' -exec cp {} ./coverage/ \;
