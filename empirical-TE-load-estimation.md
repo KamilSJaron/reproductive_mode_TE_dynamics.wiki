@@ -59,7 +59,7 @@ read_stat_processing.sh
 ```
 
 
-
+### TE insertion estimates
 
 - get coverage for each sample from McClintock generated bwa mapping:
 ```
