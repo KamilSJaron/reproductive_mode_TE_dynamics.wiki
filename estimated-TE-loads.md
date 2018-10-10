@@ -18,12 +18,18 @@ for f in *.sra; do ~/Software/sratoolkit.2.5.7-ubuntu64/bin/fastq-dump.2.5.7 --g
 Raw reads were quality filtered by first removing adapter sequences (script provided by Dan Rice), followed by removing the first 10 bases and quality trimming using trimmomatic.
 The reads from mated pairs of sexual strains were then merged into one file for each strain and generation combination, which were subsequently named to 2A-5A, 2D-5D, 2C-5C, 2F-5F followed by the generation tag (e.g. 2A-5A-810).
 
-- read trimming: jobscript_trimmomatic.sh
-- adapter filtering: trim_adaptor_seqs.py
-- merge sex strains reads: merge_sexpair_reads.sh
-
-
-Because the insertion detection pipeline required non-overlapping paired-reads with insert, and a large fraction of paired reads in this study were overlapping, ‘artificial’ non-overlapping paired-reads were constructed. First, all overlapping reads were merged using PEAR v0.9.6 with standard parameters. Typically, the paired reads were overlapping about 16 bp. These merged reads were split in half and 20 bp deleted from each read at the overlapping ends using fastx_trimmer, which resulted in read lengths of about 72 bp. These ‘artificial’ non-overlapping read pairs where afterwards merged with the original read set that was non-overlapping. 
+- read trimming:
+```jobscript_trimmomatic.sh
+```
+- adapter filtering:
+```
+trim_adaptor_seqs.py
+```
+- merge sex strains reads:
+```
+merge_sexpair_reads.sh
+```
+The insertion detection pipeline required non-overlapping paired-reads with insert, and a large fraction of paired reads in this study were overlapping, ‘artificial’ non-overlapping paired-reads were constructed. First, all overlapping reads were merged using PEAR v0.9.6 with standard parameters. Typically, the paired reads were overlapping about 16 bp. These merged reads were split in half and 20 bp deleted from each read at the overlapping ends using fastx_trimmer, which resulted in read lengths of about 72 bp. These ‘artificial’ non-overlapping read pairs where afterwards merged with the original read set that was non-overlapping. 
 
 - merge overlapping reads: merge_reads.sh
 - split again and delete 20 bp and merge with non-overlapping: splitreads.sh
