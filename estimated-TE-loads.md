@@ -9,9 +9,6 @@ Reads downloaded from the SRA (BioProject identifier [PRJNA308843](https://www.n
 ```
 for file in *.sra; do read line;  mv -v "${file}" "${line}";  done < ../Names.txt 
 ```
-```
-find . -type f -exec mv '{}' '{}'.sra \;
-```
 
 - convert sra to fastq:
 ```
