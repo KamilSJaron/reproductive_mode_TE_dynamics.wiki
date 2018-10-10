@@ -91,7 +91,7 @@ cat collected_nonredundant_results_no_nonab_merged.tbl2 | sed 's/(//g' | sed 's/
 paste collected_nonredundant_results_no_nonab_merged.tbl2 startend > collected_nonredundant_results_no_nonab_merged.tbl3
 ```
 
-
+### Read coverage per sample
 
 - get coverage for each sample from McClintock generated bwa mapping:
 ```
