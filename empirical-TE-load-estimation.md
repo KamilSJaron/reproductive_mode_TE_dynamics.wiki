@@ -100,4 +100,8 @@ find ./w303_ref/ -name '*.sorted.bam' -exec sh -c 'bedtools genomecov -d -ibam $
 for f in *.cov; do sort -n -k3 $f | awk -v var="$f" ' { a[i++]=$3; } END { print var,a[int(i/2)];}' | sed 's/.sort.bam.cov//g' | sed 's/\(.*\)-/\1 /'; done >> cov.median
 ```
 
+- statistics, evaliation and length filtering of TEs all in the R script
+```
+yeast_TEloads.R
+```
 
