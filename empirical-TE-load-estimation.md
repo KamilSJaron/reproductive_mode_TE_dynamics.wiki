@@ -3,6 +3,7 @@ In the empirical data, the asexuals reduce TEs by ca 17.5 (for all) - 23.5% (ca 
 
 **Scripts in can be found in the /empirics folder.**
 
+
 ### Gather reads
 
 Reads downloaded from the SRA (BioProject identifier [PRJNA308843](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA308843/))
@@ -16,6 +17,7 @@ for file in *.sra; do read line;  mv -v "${file}" "${line}";  done < ../Names.tx
 ```
 for f in *.sra; do ~/Software/sratoolkit.2.5.7-ubuntu64/bin/fastq-dump.2.5.7 --gzip --split-3 $f; done
 ```
+
 
 ### Raw read quality filtering and processing:
 
@@ -38,6 +40,7 @@ merge_reads.sh
 ```
 splitreads.sh
 ```
+
 
 ### TE abundance estimates
 
