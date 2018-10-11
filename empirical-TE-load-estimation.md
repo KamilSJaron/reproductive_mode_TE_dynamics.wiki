@@ -1,4 +1,4 @@
-**Scripts in can be found in the /empirics folder.**
+**Scripts can be found in the /empirics folder.**
 
 
 ### Gather reads
