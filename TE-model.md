@@ -10,3 +10,5 @@ All three models share some fixed parameters:
  - number of loci per chromosome (potential TE slots): 500
  - high recombination rate during sex: 5.4 (modeled as Poisson distribution)
  - constant population size: 100,000
+
+The parameter choice was vastly based on empirical observations of [[transposons in yeast]].
