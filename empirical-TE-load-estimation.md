@@ -88,6 +88,11 @@ cat collected_nonredundant_results_no_nonab_merged.tbl2 | sed 's/(//g' | sed 's/
 paste collected_nonredundant_results_no_nonab_merged.tbl2 startend > collected_nonredundant_results_no_nonab_merged.tbl3
 ```
 
+to count number of full-length TEs from RepeatMasker output of the reference as masked by McClintock:
+```
+cat w303_ref.fasta.out | awk '{if(($7-$6)>=4500)print$0}' | wc -l
+```
+
 ### Read coverage per sample
 
 - get coverage for each sample from McClintock generated bwa mapping:
