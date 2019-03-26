@@ -1,3 +1,3 @@
-This a supplementary wiki for Jens et al. 2018/19 (TODO).
+This a supplementary wiki for [Jens et al.](https://www.biorxiv.org/content/10.1101/501361v1).
 
 The there are two distinct analyses in the paper - an empirical analysis and a theoretical work explaining the observed pattern. The empirical analysis is [[inference of transposable element (TE) loads|empirical-TE-load-estimation]] in yeast. We used the sequencing data generated in an experiment in [[controlled environment]] by [McDonald et al.](www.nature.com/doifinder/10.1038/nature17143). We further developed a [[theoretical model|TE model]] suggesting an explanation of the data. The model is based on the model by [Dolgin and Charlesworth](https://dx.doi.org/10.1534%2Fgenetics.106.060434).
